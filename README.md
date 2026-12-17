@@ -7,7 +7,7 @@ What it does in Claude Code:
 - adds three drawing tools (`show`, `change`, `compare`) and the command `/chalk`: with words it draws them, alone it opens the board
 - keeps pictures, questions and answers in `~/chalk` (set `CHALK_FOLDER` for another place)
 - sends what you type on the board into the chat as your prompt
-- refuses code edits while a design on the board waits for your yes
+- draws a feature as a design first, and writes it once you say go
 
 ## Getting a new version
 

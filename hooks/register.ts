@@ -10,7 +10,7 @@ const DEAD = 8000 // ms without one, and the chat has ended
 const DAY = 24 * 3600_000
 const SITE = "https://chalk-board.pages.dev/" // where the board is; pack.mjs puts the real address here
 const README = `This folder connects the Chalk website with Claude Code on this computer.
-It holds your pictures, your questions and Claude's answers. There is no code from your projects in it.
+It holds your pictures, your questions and Claude's answers. Of your projects' code it holds only the short pieces the board shows beside a box. Nothing in it is sent anywhere.
 
 boards/  your pictures, one folder per project
 chats/   what each running Claude Code chat and the website tell each other
@@ -172,7 +172,7 @@ export const register: Register = (on) => {
   })
   on('session.compact', ($, e, next) => { guided = false; return next(e) }) // what was said before may be gone
 
-  // ---- What the chat is doing. Nothing here may ever stop it, but for an edit while a design is being agreed. ----
+  // ---- What the chat is doing. Nothing here may ever stop it. ----
 
   on('prompt.submit', ($, e, next) => {
     if (e.origin.kind === 'plugin' || e.isMeta) return next(e)
@@ -187,8 +187,6 @@ export const register: Register = (on) => {
   on('session.state', ($, e, next) => { if (e.status === 'waiting') core?.waiting(); return next(e) })
   on('tool.call', async ($, e, next) => {
     const call = { tool: String(e.tool), input: e as unknown as Record<string, unknown> }
-    const no = core?.refuse(call)
-    if (no) return { deny: no }
     core?.calling(call)
     const ran = await next(e)
     if (ran.deny === undefined && !ran.isError) core?.called(call)
