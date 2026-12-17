@@ -1,5 +1,5 @@
 {
   "name": "chalk",
-  "version": "0.2.0+ef428bf3",
+  "version": "0.2.0+0f8255c5",
   "description": "A whiteboard you share with Claude Code. Type /chalk and what to draw; click a part on the board, type, and it reaches this chat."
 }
