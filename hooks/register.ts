@@ -1,7 +1,7 @@
 // The Claude Code side: gives Claude its drawing tools, types the board's questions into the chat, and keeps the shared folder.
 // There is no server and no MCP: the board's website opens the same folder. ../lib/chalk.js is built from src/ by build.mjs.
 import type { Register } from 'claude-code'
-import { basename, CHANGE, changeInput, check, COMPARE, compareInput, createCore, folderOf, INSTRUCTIONS, openTopics, put, schemaOf, SHOW, showInput } from '../lib/chalk.js'
+import { basename, CHANGE, changeInput, check, COMPARE, compareInput, createCore, folderOf, INSTRUCTIONS, openTopics, put, RELEASE, schemaOf, SHOW, showInput } from '../lib/chalk.js'
 import type { Alive, Core, Files, Posted } from '../lib/chalk.js'
 
 const LOOK = 400 // ms between two looks into the inbox
@@ -73,7 +73,7 @@ export const register: Register = (on) => {
         const screen = now.screen()
         if (dirty) { dirty = false; await put(files, `${here}/screen.json`, JSON.stringify(screen)) }
         beat = Date.now()
-        await put(files, `${here}/alive.json`, JSON.stringify({ id: me, name: basename(e.cwd), project: e.cwd, at: beat, began, n: screen.n } satisfies Alive))
+        await put(files, `${here}/alive.json`, JSON.stringify({ id: me, name: basename(e.cwd), project: e.cwd, at: beat, began, n: screen.n, release: RELEASE } satisfies Alive))
       }
     })().catch((error) => { dirty = true; log(`could not write: ${(error as Error).message}`) }).finally(() => { writing = undefined }))
 
@@ -142,7 +142,7 @@ export const register: Register = (on) => {
       timer.cancel()
       await writing
       await topics.settled()
-      await put(files, `${here}/alive.json`, JSON.stringify({ id: me, name: basename(e.cwd), project: e.cwd, at: 0, began, n: now.screen().n } satisfies Alive))
+      await put(files, `${here}/alive.json`, JSON.stringify({ id: me, name: basename(e.cwd), project: e.cwd, at: 0, began, n: now.screen().n, release: RELEASE } satisfies Alive))
     }
     return started
   })
